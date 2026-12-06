@@ -13,7 +13,7 @@ import com.gtnewhorizon.gtnhmixins.builders.IMixins;
  * Supplies the mixin classes of {@link Mixins} to UniMixins. The mixin config only names this plugin, the mixin list
  * itself comes from the {@link IMixins} enum.
  */
-public class LESMixinPlugin implements IMixinConfigPlugin {
+public class MixinConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {}

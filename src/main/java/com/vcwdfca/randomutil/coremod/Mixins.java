@@ -7,7 +7,7 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
 public enum Mixins implements IMixins {
 
-    GT_LES(new MixinBuilder().addCommonMixins("MixinLES"));
+    EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand"));
 
     private final MixinBuilder builder;
 
