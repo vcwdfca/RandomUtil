@@ -7,7 +7,8 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
 public enum Mixins implements IMixins {
 
-    EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand"));
+    EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand")),
+    MAGIC_BEES(new MixinBuilder().addCommonMixins("MixinAlleleEffectEmpowering"));
 
     private final MixinBuilder builder;
 

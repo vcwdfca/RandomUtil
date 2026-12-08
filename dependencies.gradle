@@ -50,6 +50,7 @@ dependencies {
     compileOnly(files("libs/ae2thing-1.2.15-dev.jar"))
 
     compileOnlyApi("ganymedes01.etfuturum:Et-Futurum-Requiem:2.6.66-GTNH") { transitive = false }
+    compileOnlyApi("com.github.GTNewHorizons:MagicBees:2.11.2-GTNH:dev") { transitive = false}
 
     compileOnly("javax.xml.bind:jaxb-api:2.3.1")
     compileOnly("org.jetbrains:annotations:26.0.1")
