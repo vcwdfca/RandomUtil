@@ -10,7 +10,8 @@ public enum Compat implements ITargetMod {
     DE("DraconicEvolution"),
     EFR("etfuturum"),
     MagicBees("MagicBees"),
-    Thaumic_Boots("thaumicboots");
+    Thaumic_Boots("thaumicboots"),
+    EMT("EMT");
 
     private final TargetModBuilder builder;
 

@@ -53,6 +53,7 @@ dependencies {
     compileOnlyApi("com.github.GTNewHorizons:MagicBees:2.11.2-GTNH:dev") { transitive = false }
     compileOnlyApi("com.github.GTNewHorizons:Draconic-Evolution:1.6.4-GTNH:dev") { transitive = false }
     compileOnlyApi("com.github.GTNewHorizons:ThaumicBoots:1.6.0:dev") { transitive = false }
+    compileOnlyApi("com.github.GTNewHorizons:Electro-Magic-Tools:1.8.3:dev") { transitive = false }
 
     compileOnly("javax.xml.bind:jaxb-api:2.3.1")
     compileOnly("org.jetbrains:annotations:26.0.1")

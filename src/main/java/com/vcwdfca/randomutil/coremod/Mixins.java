@@ -13,6 +13,9 @@ public enum Mixins implements IMixins {
     EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand")
         .setPhase(Phase.LATE)
         .addRequiredMod(Compat.EFR)),
+    EMT(new MixinBuilder().addCommonMixins("deconfigintegration.emt.MixinItemElectricBootsTraveller")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.EMT)),
     MAGIC_BEES(new MixinBuilder().addCommonMixins("MixinAlleleEffectEmpowering")
         .setPhase(Phase.LATE)
         .addRequiredMod(Compat.MagicBees)),
