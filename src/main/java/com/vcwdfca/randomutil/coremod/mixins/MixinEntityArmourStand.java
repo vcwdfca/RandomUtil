@@ -29,7 +29,7 @@ public abstract class MixinEntityArmourStand extends EntityLiving {
         method = "interact(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/util/Vec3;)Z",
         at = @At(value = "HEAD"),
         cancellable = true)
-    private void gtnl$quickSwap(EntityPlayer player, Vec3 hitPos, CallbackInfoReturnable<Boolean> cir) {
+    private void quickSwap(EntityPlayer player, Vec3 hitPos, CallbackInfoReturnable<Boolean> cir) {
         if (!worldObj.isRemote) {
             if (player.isSneaking()) {
                 for (int slot = 1; slot <= 4; slot++) {

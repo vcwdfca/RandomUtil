@@ -36,3 +36,9 @@ randomutil.thaum.research.tag.special= §b特殊
 randomutil.thaum.research.tag.stub= §7残页
 randomutil.thaum.research.dump=§7已导出 %d 条到 %s
 randomutil.thaum.research.dumpFailed=无法写入导出文件: %s
+
+button.de.boots.inertia.name=取消飞行惯性
+button.de.boots.step.name=自动跳跃
+button.de.boots.omni.name=全向移动
+button.de.boots.speed.name=速度倍率
+button.de.boots.jump.name=跳跃倍率

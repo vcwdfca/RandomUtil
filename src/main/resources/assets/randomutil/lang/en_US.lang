@@ -36,3 +36,9 @@ randomutil.thaum.research.tag.special= §bspecial
 randomutil.thaum.research.tag.stub= §7stub
 randomutil.thaum.research.dump=§7Wrote %d entries to %s
 randomutil.thaum.research.dumpFailed=Could not write the dump file: %s
+
+button.de.boots.inertia.name=Canceling Flight Inertia
+button.de.boots.step.name=Step Assist
+button.de.boots.omni.name=Omnidirectional Movement
+button.de.boots.speed.name=Speed Boost
+button.de.boots.jump.name=Jump Boost

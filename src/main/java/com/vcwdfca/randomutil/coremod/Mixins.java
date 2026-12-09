@@ -7,8 +7,19 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
 public enum Mixins implements IMixins {
 
-    EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand")),
-    MAGIC_BEES(new MixinBuilder().addCommonMixins("MixinAlleleEffectEmpowering"));
+    DE(new MixinBuilder().addCommonMixins("deconfigintegration.draconicevolution.MixinProfileHelper")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.DE)),
+    EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.EFR)),
+    MAGIC_BEES(new MixinBuilder().addCommonMixins("MixinAlleleEffectEmpowering")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.MagicBees)),
+    THAUMIC_BOOTS(new MixinBuilder().addCommonMixins("deconfigintegration.thaumicboots.MixinItemBoots")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.DE)
+        .addRequiredMod(Compat.Thaumic_Boots));
 
     private final MixinBuilder builder;
 
