@@ -21,14 +21,7 @@ import com.vcwdfca.randomutil.feature.deconfigintegration.bridge.DEConfigurableE
 @Mixin(value = IConfigurableItem.ProfileHelper.class, remap = false)
 public class MixinProfileHelper {
 
-    @Inject(
-        method = "getProfileCompound",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/nbt/NBTTagCompound;hasKey(Ljava/lang/String;)Z",
-            ordinal = 0,
-            shift = At.Shift.BEFORE),
-        cancellable = true)
+    @Inject(method = "getProfileCompound", at = @At(value = "HEAD"), cancellable = true)
     private static void useItemTag(ItemStack stack, CallbackInfoReturnable<NBTTagCompound> cir) {
         if (stack != null && stack.getItem() instanceof DEConfigurableExt ext) {
             cir.setReturnValue(ext.deci$getConfigurableTag(stack));

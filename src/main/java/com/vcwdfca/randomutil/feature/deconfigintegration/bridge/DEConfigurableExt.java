@@ -14,6 +14,9 @@ import org.jetbrains.annotations.NotNull;
 public interface DEConfigurableExt {
 
     default @NotNull NBTTagCompound deci$getConfigurableTag(@NotNull ItemStack stack) {
+        if (!stack.hasTagCompound()) {
+            return new NBTTagCompound();
+        }
         return stack.stackTagCompound;
     }
 }
