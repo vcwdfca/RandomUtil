@@ -17,7 +17,6 @@ public final class Config {
             .getBoolean("debug", "general", false, "Print extra diagnostics to the log while the game runs.");
 
         TC.load(configuration);
-        NEI.load(configuration);
 
         if (configuration.hasChanged()) {
             configuration.save();
@@ -57,22 +56,6 @@ public final class Config {
                 "thaum",
                 requireOpForOffline,
                 "Only permission level 2 or higher may query offline players.");
-        }
-    }
-
-    public static final class NEI {
-
-        public static boolean enableTunnelPatternBookmark = true;
-
-        private NEI() {}
-
-        static void load(Configuration configuration) {
-            enableTunnelPatternBookmark = configuration.getBoolean(
-                "enableTunnelPatternBookmark",
-                "nei",
-                enableTunnelPatternBookmark,
-                "Bookmark AE2 patterns (including tunnel patterns) from the NEI bookmark key and drop them "
-                    + "straight into the pattern terminal input grid with a quantity of one.");
         }
     }
 }
