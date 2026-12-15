@@ -65,12 +65,6 @@ Thaumcraft 只把本地玩家的研究数据同步到客户端，所以查别人
 | `thaum`   | `allowOfflineQuery`   | `false` | 是否允许读存档文件查询离线玩家 |
 | `thaum`   | `requireOpForOffline` | `true`  | 查询离线玩家是否要求权限等级 2 |
 
-NEI 相关开关（客户端生效）：
-
-| 分类  | 配置项                         | 默认   | 说明                                              |
-|-------|--------------------------------|--------|---------------------------------------------------|
-| `nei` | `enableTunnelPatternBookmark`  | `true` | 是否启用「NEI 书签 × AE2 样板」联动               |
-
 ## 额外的配置 gui<a id="deconfigintegration"></a>
 
 目前支持的装备:
@@ -79,7 +73,8 @@ NEI 相关开关（客户端生效）：
 |----------------|------------------------------|----------------|
 | `thaumicboots` | `ItemBoots`                  | 旅行者之靴     |
 | `EMT`          | `ItemElectricBootsTraveller` | 电力旅行者之靴 |
+| `EMT`          | `ItemElectricGoggles`        | 电力护目镜     | 
 
-## 许可证
+## 许可
 
 见 [`LICENSE`](LICENSE)（MIT）。

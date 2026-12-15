@@ -7,14 +7,23 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
 public enum Mixins implements IMixins {
 
-    DE(new MixinBuilder().addCommonMixins("deconfigintegration.draconicevolution.MixinProfileHelper")
+    DE(new MixinBuilder()
+        .addCommonMixins(
+            "deconfigintegration.draconicevolution.MixinProfileHelper",
+            "deconfigintegration.draconicevolution.MixinComponentFieldButton")
         .setPhase(Phase.LATE)
         .addRequiredMod(Compat.DE)),
     EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand")
         .setPhase(Phase.LATE)
         .addRequiredMod(Compat.EFR)),
-    EMT(new MixinBuilder().addCommonMixins("deconfigintegration.emt.MixinItemElectricBootsTraveller")
+    EMT(new MixinBuilder()
+        .addCommonMixins(
+            "deconfigintegration.emt.MixinItemElectricBootsTraveller",
+            "deconfigintegration.emt.MixinItemElectricGoggles",
+            "deconfigintegration.emt.MixinItemNanoGoggles",
+            "deconfigintegration.emt.MixinItemQuantumGoggles")
         .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.DE)
         .addRequiredMod(Compat.EMT)),
     MAGIC_BEES(new MixinBuilder().addCommonMixins("MixinAlleleEffectEmpowering")
         .setPhase(Phase.LATE)
