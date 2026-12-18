@@ -16,6 +16,9 @@ public enum Mixins implements IMixins {
     EFR(new MixinBuilder().addCommonMixins("MixinEntityArmourStand")
         .setPhase(Phase.LATE)
         .addRequiredMod(Compat.EFR)),
+    BUILDCRAFT(new MixinBuilder().addClientMixins("buildcraft.MixinRenderBuildingItems")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Compat.BuildCraft)),
     EMT(new MixinBuilder()
         .addCommonMixins(
             "deconfigintegration.emt.MixinItemElectricBootsTraveller",

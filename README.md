@@ -7,6 +7,7 @@
 | 功能                                    | 说明                                                                                                                          |
 |-----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | [神秘时代研究查询](#神秘时代研究查询)   | 查询自己或他人还缺哪些研究，支持章节、分页、过滤、导出                                                                        |
+| [BuildCraft 填充机](#buildcraft)        | 屏蔽填充机工作时发射的红色球，缓解掉帧，默认开启                                                                              |
 | [额外的配置 gui](#deconfigintegration)  | 为一些装备提供了龙研的配置 gui，灵感来源于[Drathonix/DEConfig-Integration](https://github.com/Drathonix/DEConfig-Integration) |
 
 ## 神秘时代研究查询
@@ -67,6 +68,15 @@ Thaumcraft 只把本地玩家的研究数据同步到客户端，所以查别人
 | `thaum`   | `allowQueryOthers`    | `true`  | 是否允许查询其他玩家           |
 | `thaum`   | `allowOfflineQuery`   | `false` | 是否允许读存档文件查询离线玩家 |
 | `thaum`   | `requireOpForOffline` | `true`  | 查询离线玩家是否要求权限等级 2 |
+
+## BuildCraft 填充机<a id="buildcraft"></a>
+
+安装 BuildCraft 后，填充机工作时发射的红色球（建筑工具物品动画）可以在配置中屏蔽，避免大量动画导致掉帧：
+
+| 分类 | 配置项                   | 默认   | 说明                         |
+|------|--------------------------|--------|------------------------------|
+| `bc` | `enabled`                | `true` | 是否启用整个 `bc` 分组       |
+| `bc` | `disableFillerParticles` | `true` | 是否屏蔽填充机发射的红色球   |
 
 ## 额外的配置 gui<a id="deconfigintegration"></a>
 

@@ -11,6 +11,7 @@ public enum Compat implements ITargetMod {
 
     DE("DraconicEvolution"),
     EFR("etfuturum"),
+    BuildCraft("BuildCraft|Builders"),
     MagicBees("MagicBees"),
     Thaumcraft("Thaumcraft"),
     Thaumic_Boots("thaumicboots"),
