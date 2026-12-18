@@ -4,11 +4,11 @@ import java.util.UUID;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 
-import com.vcwdfca.randomutil.Config;
 import com.vcwdfca.randomutil.feature.tc.Chapter;
 import com.vcwdfca.randomutil.feature.tc.ResearchLookup;
 import com.vcwdfca.randomutil.feature.tc.ResearchSnapshot;
 import com.vcwdfca.randomutil.feature.tc.TCFacade;
+import com.vcwdfca.randomutil.feature.tc.TCFeature;
 import com.vcwdfca.randomutil.util.Mods;
 
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
@@ -30,7 +30,7 @@ public final class QueryServer {
         }
 
         int id = request.id();
-        if (!Config.TC.enableQuery) {
+        if (!TCFeature.enableQuery) {
             reply(asker, id, PacketResearchResponse.DISABLED);
             return;
         }
@@ -41,18 +41,18 @@ public final class QueryServer {
         boolean isSelf = target.equalsIgnoreCase(self);
 
         if (!isSelf) {
-            if (!Config.TC.allowQueryOthers) {
+            if (!TCFeature.allowQueryOthers) {
                 reply(asker, id, PacketResearchResponse.DENIED);
                 return;
             }
 
             if (!ResearchLookup.isOnline(target)) {
-                if (!Config.TC.allowOfflineQuery) {
+                if (!TCFeature.allowOfflineQuery) {
                     reply(asker, id, PacketResearchResponse.NO_DATA);
                     return;
                 }
 
-                if (Config.TC.requireOpForOffline && !asker.canCommandSenderUseCommand(2, PERMISSION)) {
+                if (TCFeature.requireOpForOffline && !asker.canCommandSenderUseCommand(2, PERMISSION)) {
                     reply(asker, id, PacketResearchResponse.DENIED);
                     return;
                 }

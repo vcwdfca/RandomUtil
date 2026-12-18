@@ -57,9 +57,12 @@ Thaumcraft 只把本地玩家的研究数据同步到客户端，所以查别人
 
 服务端配置（`config/randomutil.cfg`）：
 
+每个 `@FeatureDef` 功能对应一个以功能 id 命名的配置分组，分组的第一项 `enabled` 控制整个分组是否启用，默认开启。
+
 | 分类      | 配置项                | 默认    | 说明                           |
 |-----------|-----------------------|---------|--------------------------------|
 | `general` | `debug`               | `false` | 输出额外诊断日志               |
+| `thaum`   | `enabled`             | `true`  | 是否启用整个 `thaum` 分组      |
 | `thaum`   | `enableQuery`         | `true`  | 是否允许客户端发起研究查询     |
 | `thaum`   | `allowQueryOthers`    | `true`  | 是否允许查询其他玩家           |
 | `thaum`   | `allowOfflineQuery`   | `false` | 是否允许读存档文件查询离线玩家 |

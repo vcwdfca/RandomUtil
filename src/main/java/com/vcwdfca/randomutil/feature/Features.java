@@ -4,6 +4,8 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Modifier;
 import java.util.Comparator;
 
+import net.minecraftforge.common.config.Configuration;
+
 import com.vcwdfca.randomutil.RandomUtil;
 
 import cpw.mods.fml.common.discovery.ASMDataTable;
@@ -17,9 +19,11 @@ public final class Features {
     private static final ObjectList<Feature> REGISTERED = new ObjectArrayList<>();
     private static final Object2ObjectMap<Class<?>, Feature> BY_CLASS = new Object2ObjectOpenHashMap<>();
     private static final Object2ObjectMap<String, Feature> BY_ID = new Object2ObjectOpenHashMap<>();
+    private static final Object2ObjectMap<String, FeatureConfig> CONFIGS = new Object2ObjectOpenHashMap<>();
 
     private static boolean initialized;
     private static boolean discovered;
+    private static int candidateCount;
 
     private Features() {}
 
@@ -48,6 +52,28 @@ public final class Features {
         REGISTERED.add(feature);
     }
 
+    public static void loadConfig(Configuration configuration) {
+        for (Feature feature : REGISTERED) {
+            FeatureConfig config = new FeatureConfig(configuration, feature.id());
+            feature.loadConfig(config);
+            config.finish();
+            CONFIGS.put(feature.id(), config);
+        }
+        if (candidateCount == 0) {
+            RandomUtil.LOG.warn("@FeatureDef found no feature classes - check the mod container");
+        } else if (RandomUtil.debugEnabled()) {
+            RandomUtil.LOG.info("Feature discovery: {} candidate(s), {} registered", candidateCount, REGISTERED.size());
+        }
+    }
+
+    private static boolean enabled(Feature feature) {
+        FeatureConfig config = CONFIGS.get(feature.id());
+        if (config != null && !config.enabled()) {
+            return false;
+        }
+        return feature.enabled();
+    }
+
     public static void init() {
         if (initialized) {
             return;
@@ -55,6 +81,9 @@ public final class Features {
         initialized = true;
 
         for (Feature feature : REGISTERED) {
+            if (!enabled(feature)) {
+                continue;
+            }
             feature.init();
             if (RandomUtil.debugEnabled()) {
                 RandomUtil.LOG.info("Feature enabled: {}", feature.id());
@@ -64,6 +93,9 @@ public final class Features {
 
     public static void clientInit() {
         for (Feature feature : REGISTERED) {
+            if (!enabled(feature)) {
+                continue;
+            }
             feature.clientInit();
         }
     }
@@ -82,6 +114,7 @@ public final class Features {
             }
         }
         candidates.sort(Comparator.comparing(ASMDataTable.ASMData::getClassName));
+        candidateCount = candidates.size();
 
         for (ASMDataTable.ASMData data : candidates) {
             String name = data.getClassName();
@@ -96,19 +129,10 @@ public final class Features {
                 Constructor<?> constructor = type.getDeclaredConstructor();
                 constructor.setAccessible(true);
                 Feature feat = (Feature) constructor.newInstance();
-                if (!feat.enabled()) {
-                    continue;
-                }
                 register(feat);
             } catch (Throwable t) {
                 RandomUtil.LOG.error("Failed to create feature {}", name, t);
             }
-        }
-        if (candidates.isEmpty()) {
-            RandomUtil.LOG.warn("@FeatureDef found no feature classes - check the mod container");
-        } else if (RandomUtil.debugEnabled()) {
-            RandomUtil.LOG
-                .info("Feature discovery: {} candidate(s), {} registered", candidates.size(), REGISTERED.size());
         }
     }
 }

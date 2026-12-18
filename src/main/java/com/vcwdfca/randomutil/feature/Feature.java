@@ -8,6 +8,8 @@ public interface Feature {
         return true;
     }
 
+    default void loadConfig(FeatureConfig config) {}
+
     default void init() {}
 
     default void clientInit() {}
